@@ -1,0 +1,97 @@
+# ============================================================================
+# .gitignore — Twitter US Airline Sentiment ML Project
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# Python bytecode & caches
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ---------------------------------------------------------------------------
+# Virtual environment (recreated via requirements.txt + PyTorch install)
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------------
+# Generated data splits (reproduced by common/make_split.py)
+# ---------------------------------------------------------------------------
+common/splits/
+
+# ---------------------------------------------------------------------------
+# Pipeline generated data (reproduced by run_all.py)
+# ---------------------------------------------------------------------------
+01_dirty_pipeline/data/
+02_clean_pipeline/data/
+
+# ---------------------------------------------------------------------------
+# Trained models — large binary files, not suitable for Git
+#   LogReg:     *.joblib (~1-5 MB each)
+#   DistilBERT: safetensors/pytorch_bin (~250+ MB each)
+# ---------------------------------------------------------------------------
+01_dirty_pipeline/models/
+02_clean_pipeline/models/
+
+# ---------------------------------------------------------------------------
+# Results (metrics, plots, predictions — reproduced by run_all.py)
+# ---------------------------------------------------------------------------
+01_dirty_pipeline/results/
+02_clean_pipeline/results/
+
+# ---------------------------------------------------------------------------
+# Comparison outputs (reproduced by 03_comparison/compare_results.py)
+# ---------------------------------------------------------------------------
+03_comparison/comparison_table.csv
+03_comparison/comparison_table.md
+03_comparison/charts/
+
+# ---------------------------------------------------------------------------
+# Original dataset — OPTIONAL: uncomment the next line if you do NOT want
+# to track the raw CSV in Git (e.g., for Kaggle license reasons).
+# If you DO track it, collaborators won't need to download it separately.
+# ---------------------------------------------------------------------------
+# original_data/Tweets.csv
+
+# ---------------------------------------------------------------------------
+# Hugging Face cache (downloaded pretrained model weights)
+# ---------------------------------------------------------------------------
+.cache/
+*.lock
+
+# ---------------------------------------------------------------------------
+# OS / editor junk files
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# ---------------------------------------------------------------------------
+# Python packaging artifacts
+# ---------------------------------------------------------------------------
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# ---------------------------------------------------------------------------
+# Jupyter / IPython (if any notebooks are added later)
+# ---------------------------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# ---------------------------------------------------------------------------
+# Logs and temp files
+# ---------------------------------------------------------------------------
+*.log
+*.tmp
